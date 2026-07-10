@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Default Dark Theme */
+:root {
+  --bg-primary: #0b1220;
+  --bg-secondary: #0f172a;
+  --bg-card: #111827;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --border-color: #1e293b;
+  --accent: #10b981;
+}
+
+/* Light Theme */
+.theme-light {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+  --accent: #059669;
+}
+
+/* Blue Theme */
+.theme-blue {
+  --bg-primary: #0a1625;
+  --bg-secondary: #0c2137;
+  --bg-card: #0f2744;
+  --text-primary: #e0f2fe;
+  --text-secondary: #7dd3fc;
+  --border-color: #1e3a5f;
+  --accent: #38bdf8;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Apply theme variables to common elements */
+.card, .bg-slate-900\/60, .bg-slate-900 {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+.text-slate-100, .text-white {
+  color: var(--text-primary) !important;
+}
+
+.text-slate-400, .text-slate-500 {
+  color: var(--text-secondary) !important;
+}
+
+.border-slate-700, .border-slate-800 {
+  border-color: var(--border-color) !important;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in { animation: fadeIn .25s ease-out both; }
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.pulse-dot { animation: pulseDot 1.6s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 0%, var(--border-color) 50%, var(--bg-card) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
